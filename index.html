@@ -62,6 +62,8 @@
     .filter.active, .filter:hover { background:var(--ink); border-color:var(--ink); color:var(--white); }
     .products { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
     .product { min-width:0; }
+    .product-link { display:block; color:inherit; }
+    .product-link:focus-visible { outline:2px solid var(--olive); outline-offset:5px; }
     .product-image { position:relative; overflow:hidden; background:var(--paper-deep); aspect-ratio: .79; }
     .product-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .65s cubic-bezier(.2,.7,.2,1); }
     .product:hover .product-image img { transform:scale(1.045); }
@@ -201,36 +203,35 @@
     <section class="section" id="collection">
       <div class="section-head">
         <div><span class="eyebrow">A thoughtful edit</span><h2>Considered essentials</h2></div>
-        <a class="text-link" href="about.html">The KALLIV approach&nbsp; ↗</a>
+        <a class="text-link" href="products.html">Explore all products&nbsp; ↗</a>
       </div>
-      <div class="filters" role="group" aria-label="Filter concept products">
-        <button class="filter active" data-filter="All">All pieces</button>
-        <button class="filter" data-filter="Living">Living</button>
-        <button class="filter" data-filter="Wear">Wear</button>
-        <button class="filter" data-filter="Everyday">Everyday</button>
-        <button class="filter" data-filter="Mindful">Mindful</button>
-      </div>
+      <nav class="filters" aria-label="Explore product categories">
+        <a class="filter" href="products.html">All pieces</a>
+        <a class="filter" href="products.html?section=living">Living</a>
+        <a class="filter" href="products.html?section=clothing">Wear</a>
+        <a class="filter" href="products.html?section=everyday">Everyday</a>
+      </nav>
       <div class="products">
-        <article class="product" data-category="Living">
-          <div class="product-image"><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=85" alt="Minimal handmade ceramic vessel"><span class="product-tag">Living</span></div>
-          <div class="product-meta"><div><div class="product-name">Form ceramic</div><div class="product-type">Home · Objects</div></div><div class="product-price">Coming soon</div></div>
-        </article>
-        <article class="product" data-category="Wear">
+        <article class="product"><a class="product-link" href="products.html?item=matte-ceramic-mug" aria-label="View matte ceramic mug">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1555447014-7ead71574544?auto=format&fit=crop&w=900&q=85" alt="Minimal matte ceramic mug"><span class="product-tag">Living</span></div>
+          <div class="product-meta"><div><div class="product-name">Matte ceramic mug</div><div class="product-type">Living · Tableware</div></div><div class="product-price">Coming soon</div></div>
+        </a></article>
+        <article class="product"><a class="product-link" href="products.html?item=plain-t-shirt" aria-label="View plain T-shirt">
           <div class="product-image"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Simple neutral cotton T-shirt"><span class="product-tag">Wear</span></div>
-          <div class="product-meta"><div><div class="product-name">Everyday tee</div><div class="product-type">Wear · Clothing</div></div><div class="product-price">Coming soon</div></div>
-        </article>
-        <article class="product" data-category="Everyday">
-          <div class="product-image"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85" alt="Minimal reusable water bottle"><span class="product-tag">Everyday</span></div>
-          <div class="product-meta"><div><div class="product-name">Daily bottle</div><div class="product-type">Everyday · Utility</div></div><div class="product-price">Coming soon</div></div>
-        </article>
-        <article class="product" data-category="Mindful">
-          <div class="product-image"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=85" alt="Minimal art print in a calm interior"><span class="product-tag">Mindful</span></div>
-          <div class="product-meta"><div><div class="product-name">A moment print</div><div class="product-type">Mindful · Print</div></div><div class="product-price">Coming soon</div></div>
-        </article>
+          <div class="product-meta"><div><div class="product-name">Plain T-shirt</div><div class="product-type">Wear · Clothing</div></div><div class="product-price">Coming soon</div></div>
+        </a></article>
+        <article class="product"><a class="product-link" href="products.html?item=fabric-tote-bag" aria-label="View fabric tote bag">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1732963947955-858ad7d5e540?auto=format&fit=crop&w=900&q=85" alt="Minimal fabric tote bag"><span class="product-tag">Everyday</span></div>
+          <div class="product-meta"><div><div class="product-name">Fabric tote bag</div><div class="product-type">Everyday · Carry</div></div><div class="product-price">Coming soon</div></div>
+        </a></article>
+        <article class="product"><a class="product-link" href="products.html?item=wooden-coasters" aria-label="View wooden coasters">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=900&q=85" alt="Natural wood home accessories"><span class="product-tag">Living</span></div>
+          <div class="product-meta"><div><div class="product-name">Wooden coasters</div><div class="product-type">Living · Table details</div></div><div class="product-price">Coming soon</div></div>
+        </a></article>
       </div>
     </section>
 
-    <section class="manifesto" id="philosophy">
+<section class="manifesto" id="philosophy">
       <div class="manifesto-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=88" alt="Warm minimalist interior with natural textures"></div>
       <div class="manifesto-copy">
         <span class="eyebrow">Less, but better.</span>
