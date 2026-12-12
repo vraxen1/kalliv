@@ -79,7 +79,7 @@
     <aside class="note"><span class="eyebrow">A note on the collection</span><p>KALLIV is still in development. These are planned product concepts, not available listings. All prices shown are estimates for planning purposes only and may change once suppliers, product specifications, shipping and other costs are confirmed. Final prices will be shown before orders open.</p></aside>
   </main>
   <footer class="footer"><div class="foot"><div><a class="logo" href="index.html">KALLIV</a><p>Minimal by design. Thoughtful by nature. Everyday essentials for a life with a little less noise.</p></div><div class="footlinks"><a href="products.html">Products</a><a href="living.html">Living</a><a href="wear.html">Wear</a><a href="everyday.html">Everyday</a><a href="about.html">Our approach</a></div></div><div class="bottom"><span>© <span id="year"></span> KALLIV</span><span>Less, but better.</span><span>Independent concept · Not yet open for orders</span></div></footer>
-  <script>const b=document.getElementById('menu'),m=document.getElementById('mobile');b.addEventListener('click',()=>{const open=m.classList.toggle('open');b.textContent=open?'×':'☰';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close menu':'Open menu')});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false')}));document.getElementById('year').textContent=new Date().getFullYear();</script>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
   <script>
     const destinationParams = new URLSearchParams(window.location.search);
     const destinationId = destinationParams.get('item') || destinationParams.get('section');
