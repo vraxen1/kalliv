@@ -173,8 +173,8 @@
       bottom: 0;
       left: 0;
       width: 100%;
-      height: min(55vh, 500px);
-      min-height: 290px;
+      height: min(72vh, 660px);
+      min-height: 390px;
       pointer-events: none;
     }
     .river-shimmer {
@@ -203,6 +203,34 @@
     }
     .lamp-glow { animation: lampFlicker 7s ease-in-out infinite; }
     .lamp-glow.second { animation-delay: -3.2s; }
+    .mobile-lamp { display: none; }
+    .fireflies {
+      position: absolute;
+      z-index: 4;
+      inset: 20% 5% 7%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .firefly {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #e4e6a8;
+      opacity: .15;
+      box-shadow: 0 0 5px 2px rgba(220,226,151,.55), 0 0 15px 5px rgba(190,205,124,.2);
+      animation: fireflyFloat var(--duration) ease-in-out var(--delay) infinite alternate;
+    }
+    .firefly::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: rgba(224,231,157,.22);
+      filter: blur(4px);
+    }
     .small-note {
       position: absolute;
       z-index: 6;
@@ -229,11 +257,19 @@
       18%, 55% { opacity: .45; }
       78% { opacity: .72; }
     }
+    @keyframes fireflyFloat {
+      0% { opacity: .12; transform: translate3d(0, 0, 0) scale(.7); }
+      35% { opacity: .95; }
+      65% { opacity: .45; transform: translate3d(28px, -24px, 0) scale(1.15); }
+      100% { opacity: .8; transform: translate3d(-17px, -48px, 0) scale(.8); }
+    }
     @media (max-width: 600px) {
       .content { padding-top: 11vh; padding-bottom: 42vh; }
       .message { max-width: 290px; font-size: 12px; }
       .moon-glow { right: 8%; top: 14%; transform: scale(.8); }
-      .landscape { height: 43vh; min-height: 270px; }
+      .landscape { height: 57vh; min-height: 350px; }
+      .mobile-lamp { display: block; }
+      .fireflies { inset: 25% 3% 8%; }
       .cloud { transform: scale(.72); }
       .cloud.two { transform: scale(.55); }
       .small-note { font-size: 8px; letter-spacing: .12em; }
@@ -252,6 +288,20 @@
     <div class="cloud two" aria-hidden="true"></div>
     <div class="shooting-star" aria-hidden="true"></div>
     <div class="shooting-star two" aria-hidden="true"></div>
+    <div class="fireflies" aria-hidden="true">
+      <i class="firefly" style="--x:12%;--y:68%;--duration:7.5s;--delay:-1s"></i>
+      <i class="firefly" style="--x:21%;--y:54%;--duration:9s;--delay:-5s"></i>
+      <i class="firefly" style="--x:31%;--y:76%;--duration:8s;--delay:-3s"></i>
+      <i class="firefly" style="--x:39%;--y:61%;--duration:10s;--delay:-7s"></i>
+      <i class="firefly" style="--x:48%;--y:83%;--duration:7s;--delay:-2s"></i>
+      <i class="firefly" style="--x:57%;--y:59%;--duration:8.5s;--delay:-6s"></i>
+      <i class="firefly" style="--x:66%;--y:73%;--duration:9.5s;--delay:-4s"></i>
+      <i class="firefly" style="--x:75%;--y:53%;--duration:7.8s;--delay:-2.5s"></i>
+      <i class="firefly" style="--x:84%;--y:79%;--duration:10.5s;--delay:-8s"></i>
+      <i class="firefly" style="--x:91%;--y:63%;--duration:8.8s;--delay:-3.5s"></i>
+      <i class="firefly" style="--x:17%;--y:39%;--duration:11s;--delay:-6s"></i>
+      <i class="firefly" style="--x:71%;--y:37%;--duration:9.2s;--delay:-1.5s"></i>
+    </div>
 
     <section class="content" aria-labelledby="page-title">
       <p class="code">404&nbsp; / &nbsp;KALLIV</p>
@@ -338,6 +388,14 @@
         <ellipse cx="1143" cy="211" rx="7" ry="13" transform="rotate(-48 1143 211)"/>
         <ellipse cx="1208" cy="154" rx="7" ry="13" transform="rotate(38 1208 154)"/>
         <ellipse cx="1340" cy="164" rx="8" ry="15" transform="rotate(-30 1340 164)"/>
+      </g>
+
+      <!-- extra lamp, visible in the narrow mobile crop -->
+      <g class="mobile-lamp">
+        <ellipse cx="475" cy="337" rx="43" ry="38" fill="#e0d7a1" opacity=".16" filter="url(#softGlow)" class="lamp-glow"/>
+        <path d="M475 389V287h-5v102M467 290h18l-4-10h-10Z" fill="#202c2a" stroke="#536057" stroke-width="2"/>
+        <path d="M454 282q0-19 19-19t19 19Z" fill="#35413a" stroke="#647066" stroke-width="2"/>
+        <path d="M459 279q14-10 28 0l-2 11h-24Z" fill="#d9d4a9" opacity=".75" class="lamp-glow"/>
       </g>
 
       <!-- old street lamps -->
