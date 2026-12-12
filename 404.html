@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="A quiet place off the path. Return to KALLIV.">
+  <title>Lost in the quiet — KALLIV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #101923;
+      --ink: #e9e9df;
+      --muted: #a4aca8;
+      --olive: #89917b;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'DM Sans', Arial, sans-serif;
+      --display: 'Manrope', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      background: var(--night);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .scene {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 43%, rgba(52,70,76,.32), transparent 49%),
+        linear-gradient(180deg, #101923 0%, #17232c 52%, #1c2a30 100%);
+    }
+    .stars, .stars::before, .stars::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      background-repeat: repeat;
+    }
+    .stars {
+      opacity: .7;
+      background-image:
+        radial-gradient(1px 1px at 8% 17%, #e8e8d9 98%, transparent),
+        radial-gradient(1px 1px at 21% 31%, #d7dfdc 98%, transparent),
+        radial-gradient(1.5px 1.5px at 37% 12%, #f0eee0 98%, transparent),
+        radial-gradient(1px 1px at 54% 26%, #dce5df 98%, transparent),
+        radial-gradient(1px 1px at 71% 15%, #e9e8dc 98%, transparent),
+        radial-gradient(1.5px 1.5px at 88% 29%, #e6e9df 98%, transparent),
+        radial-gradient(1px 1px at 94% 9%, #d7e0df 98%, transparent),
+        radial-gradient(1px 1px at 13% 48%, #e9e8dc 98%, transparent),
+        radial-gradient(1px 1px at 63% 43%, #d7e0df 98%, transparent);
+      background-size: 390px 290px;
+      animation: starDrift 100s linear infinite;
+    }
+    .stars::before {
+      opacity: .42;
+      background-image: radial-gradient(1px 1px at 40% 40%, #f5f0dc 98%, transparent), radial-gradient(1px 1px at 80% 70%, #e2e8e0 98%, transparent);
+      background-size: 230px 210px;
+      animation: starDrift 145s linear infinite reverse;
+    }
+    .stars::after {
+      background: radial-gradient(ellipse at 50% 85%, rgba(151,164,151,.13), transparent 42%);
+    }
+    .cloud {
+      position: absolute;
+      z-index: 1;
+      width: 380px;
+      height: 95px;
+      border-radius: 50%;
+      background: rgba(57,69,75,.22);
+      filter: blur(23px);
+      pointer-events: none;
+      animation: cloudMove 75s ease-in-out infinite alternate;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: inherit;
+    }
+    .cloud::before { width: 190px; height: 95px; left: 55px; top: -34px; }
+    .cloud::after { width: 220px; height: 110px; right: 25px; top: -18px; }
+    .cloud.one { top: 17%; left: -100px; }
+    .cloud.two { top: 34%; right: -210px; opacity: .65; transform: scale(.7); animation-delay: -22s; }
+    .moon-glow {
+      position: absolute;
+      top: 12%;
+      right: 17%;
+      width: 145px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(225,226,205,.16), rgba(225,226,205,.035) 48%, transparent 72%);
+      filter: blur(2px);
+    }
+    .shooting-star {
+      position: absolute;
+      top: 21%;
+      left: 72%;
+      width: 95px;
+      height: 1px;
+      opacity: 0;
+      transform: rotate(-35deg);
+      transform-origin: right;
+      background: linear-gradient(90deg, transparent, rgba(236,239,222,.85));
+      animation: shooting 11s ease-in 3s infinite;
+    }
+    .shooting-star.two { top: 31%; left: 25%; animation-delay: 8s; transform: rotate(-28deg) scale(.65); }
+    .content {
+      position: relative;
+      z-index: 5;
+      width: min(100% - 40px, 680px);
+      padding: 9vh 0 42vh;
+      text-align: center;
+      pointer-events: none;
+    }
+    .code {
+      margin: 0 0 18px;
+      color: rgba(206,211,197,.64);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: #eeeee5;
+      font: 500 clamp(43px, 7vw, 72px)/1.04 var(--display);
+      letter-spacing: -.075em;
+    }
+    .message {
+      margin: 19px auto 29px;
+      color: rgba(224,228,218,.7);
+      font-size: 13px;
+      line-height: 1.9;
+      letter-spacing: .015em;
+    }
+    .return {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      min-height: 49px;
+      padding: 0 21px;
+      border: 1px solid rgba(228,231,218,.58);
+      color: #eef0e7;
+      background: rgba(225,230,218,.06);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .17em;
+      transition: background .25s ease, color .25s ease, border-color .25s ease;
+      backdrop-filter: blur(8px);
+    }
+    .return:hover { background: #e9e9df; color: #18232a; border-color: #e9e9df; }
+    .return span { font-size: 16px; line-height: 0; }
+    .landscape {
+      position: absolute;
+      z-index: 2;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: min(55vh, 500px);
+      min-height: 290px;
+      pointer-events: none;
+    }
+    .river-shimmer {
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 22%;
+      opacity: .45;
+      background: repeating-linear-gradient(176deg, transparent 0 13px, rgba(180,190,174,.14) 14px, transparent 16px 27px);
+      mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+      animation: water 8s ease-in-out infinite alternate;
+    }
+    .fog {
+      position: absolute;
+      z-index: 3;
+      bottom: 22%;
+      left: -15%;
+      width: 130%;
+      height: 55px;
+      border-radius: 50%;
+      background: rgba(190,197,177,.12);
+      filter: blur(24px);
+      animation: fog 18s ease-in-out infinite alternate;
+    }
+    .lamp-glow { animation: lampFlicker 7s ease-in-out infinite; }
+    .lamp-glow.second { animation-delay: -3.2s; }
+    .small-note {
+      position: absolute;
+      z-index: 6;
+      bottom: 25px;
+      left: 20px;
+      right: 20px;
+      color: rgba(207,214,202,.46);
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    @keyframes starDrift { to { transform: translate3d(-35px, 18px, 0); } }
+    @keyframes cloudMove { from { translate: -15px 0; } to { translate: 65px 12px; } }
+    @keyframes shooting {
+      0%, 72%, 100% { opacity: 0; translate: 0 0; }
+      74% { opacity: .9; }
+      81% { opacity: 0; translate: -155px 95px; }
+    }
+    @keyframes water { to { transform: translateX(24px); opacity: .27; } }
+    @keyframes fog { to { transform: translateX(8%); opacity: .55; } }
+    @keyframes lampFlicker {
+      0%, 17%, 19%, 54%, 56%, 100% { opacity: .85; }
+      18%, 55% { opacity: .45; }
+      78% { opacity: .72; }
+    }
+    @media (max-width: 600px) {
+      .content { padding-top: 11vh; padding-bottom: 42vh; }
+      .message { max-width: 290px; font-size: 12px; }
+      .moon-glow { right: 8%; top: 14%; transform: scale(.8); }
+      .landscape { height: 43vh; min-height: 270px; }
+      .cloud { transform: scale(.72); }
+      .cloud.two { transform: scale(.55); }
+      .small-note { font-size: 8px; letter-spacing: .12em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+      .shooting-star { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="moon-glow" aria-hidden="true"></div>
+    <div class="cloud one" aria-hidden="true"></div>
+    <div class="cloud two" aria-hidden="true"></div>
+    <div class="shooting-star" aria-hidden="true"></div>
+    <div class="shooting-star two" aria-hidden="true"></div>
+
+    <section class="content" aria-labelledby="page-title">
+      <p class="code">404&nbsp; / &nbsp;KALLIV</p>
+      <h1 id="page-title">Lost in the quiet.</h1>
+      <p class="message">Somewhere along the way, you got lost.<br>Take a moment. There is a way back.</p>
+      <a class="return" href="index.html">Return to KALLIV <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <svg class="landscape" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An old, overgrown stone bridge with a collapsed middle over a quiet river at night">
+      <defs>
+        <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#52666a" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#172a31"/>
+        </linearGradient>
+        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#59645d"/>
+          <stop offset="1" stop-color="#303d3b"/>
+        </linearGradient>
+        <linearGradient id="bank" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#293b38"/>
+          <stop offset="1" stop-color="#101c20"/>
+        </linearGradient>
+        <filter id="softGlow"><feGaussianBlur stdDeviation="13"/></filter>
+      </defs>
+
+      <!-- distant tree line -->
+      <path d="M0 245 L0 205 35 169 53 198 79 143 99 192 127 158 151 204 181 174 207 218 239 168 260 212 292 178 322 224 356 184 380 221 412 172 439 210 469 158 498 215 529 179 560 223 593 184 620 228 650 174 681 216 710 182 740 225 772 170 801 212 833 177 866 220 898 168 927 207 960 180 991 222 1022 170 1054 211 1084 175 1115 221 1148 169 1178 214 1210 174 1241 222 1272 181 1303 220 1337 172 1368 214 1400 178 1440 220 1440 345 0 345Z" fill="#172722" opacity=".8"/>
+      <path d="M0 310 Q170 272 330 300 T660 295 T980 302 T1280 290 T1440 305 L1440 560 0 560Z" fill="url(#river)"/>
+
+      <!-- riverbanks -->
+      <path d="M0 303 Q180 276 330 304 Q410 322 470 350 L520 560H0Z" fill="url(#bank)"/>
+      <path d="M1440 298 Q1275 272 1120 304 Q1030 323 970 351 L920 560H1440Z" fill="url(#bank)"/>
+
+      <!-- broken bridge, two surviving sides -->
+      <g fill="url(#stone)" stroke="#273633" stroke-width="4" stroke-linejoin="round">
+        <path d="M0 238 Q120 225 250 235 L365 249 414 261 405 291 345 279 246 264 115 260 0 271Z"/>
+        <path d="M0 271 L405 291 405 321 0 306Z"/>
+        <path d="M1025 262 L1075 248 1195 232 1325 225 1440 232 1440 265 1322 258 1200 264 1090 280 1037 295Z"/>
+        <path d="M1037 295 L1440 265 1440 301 1036 325Z"/>
+      </g>
+      <!-- bridge parapet blocks -->
+      <g fill="#657068" opacity=".75">
+        <path d="M20 235v-27h37v29zM74 232v-28h38v29zM130 231v-28h38v29zM187 232v-27h38v31zM245 237v-25h37v29zM301 242v-24h37v30zM1090 247v-26h37v28zM1148 239v-28h37v28zM1206 232v-27h37v29zM1265 228v-27h37v29zM1325 225v-26h37v28zM1382 226v-25h37v28z"/>
+      </g>
+      <!-- rough broken ends -->
+      <path d="M365 249l17-9 10 16 18-3 10 19-16 19-21-9-18 7-14-20Z" fill="#48564e"/>
+      <path d="M1025 262l-18-11-12 17-17-1-12 19 16 18 20-8 19 6 16-21Z" fill="#48564e"/>
+
+      <!-- bridge arches -->
+      <path d="M65 306 Q125 190 190 306Z" fill="#1b2b2c" stroke="#354541" stroke-width="8"/>
+      <path d="M250 315 Q315 218 380 330Z" fill="#1b2b2c" stroke="#354541" stroke-width="8"/>
+      <path d="M1060 329 Q1125 220 1190 315Z" fill="#1b2b2c" stroke="#354541" stroke-width="8"/>
+      <path d="M1245 310 Q1310 190 1375 300Z" fill="#1b2b2c" stroke="#354541" stroke-width="8"/>
+
+      <!-- fallen masonry in water -->
+      <g fill="#59645a" opacity=".9">
+        <path d="M565 355l42-12 31 16-14 17-47 4-24-11Z"/>
+        <path d="M637 389l31-18 26 12-9 19-35 7Z"/>
+        <path d="M738 354l38-9 25 15-12 17-42-2-18-10Z"/>
+        <path d="M817 405l29-16 27 9-5 19-37 5Z"/>
+        <path d="M690 438l21-12 23 10-7 15-29 3Z"/>
+        <path d="M930 368l20-9 18 13-9 15-23-4Z"/>
+      </g>
+      <g stroke="#829087" stroke-width="2" opacity=".23" fill="none">
+        <path d="M500 400q90 10 160 0t150 5 170-2"/>
+        <path d="M570 470q80-8 145 0t150-3 160 0"/>
+        <path d="M430 520q120-8 220 2t190-1 210 0"/>
+      </g>
+
+      <!-- overgrown vines along the stone -->
+      <g fill="none" stroke="#66785e" stroke-width="5" stroke-linecap="round">
+        <path d="M140 230q-5-40 19-65t-2-48m-2 89q-27-17-31-40m15 19q28-9 37-30"/>
+        <path d="M300 242q-22-35-5-61t-11-46m13 78q-30-9-39-29m42 9q21-13 25-35"/>
+        <path d="M1170 239q-15-39 9-65t0-47m-2 83q-29-12-36-35m37 18q24-9 30-29"/>
+        <path d="M1330 224q-9-34 14-58t2-42m-2 73q-26-10-33-29m35 15q21-10 26-28"/>
+      </g>
+      <g fill="#718264">
+        <ellipse cx="153" cy="169" rx="8" ry="15" transform="rotate(-35 153 169)"/>
+        <ellipse cx="128" cy="207" rx="7" ry="13" transform="rotate(-48 128 207)"/>
+        <ellipse cx="189" cy="146" rx="7" ry="13" transform="rotate(38 189 146)"/>
+        <ellipse cx="292" cy="181" rx="8" ry="15" transform="rotate(-30 292 181)"/>
+        <ellipse cx="337" cy="204" rx="7" ry="13" transform="rotate(45 337 204)"/>
+        <ellipse cx="1178" cy="177" rx="8" ry="15" transform="rotate(-35 1178 177)"/>
+        <ellipse cx="1143" cy="211" rx="7" ry="13" transform="rotate(-48 1143 211)"/>
+        <ellipse cx="1208" cy="154" rx="7" ry="13" transform="rotate(38 1208 154)"/>
+        <ellipse cx="1340" cy="164" rx="8" ry="15" transform="rotate(-30 1340 164)"/>
+      </g>
+
+      <!-- old street lamps -->
+      <g>
+        <path d="M235 234V127h-5v107M228 129h17l-4-10h-10Z" fill="#202c2a" stroke="#536057" stroke-width="2"/>
+        <path d="M215 121q0-19 18-19t18 19Z" fill="#35413a" stroke="#647066" stroke-width="2"/>
+        <path d="M220 118q13-10 26 0l-2 11h-22Z" fill="#d9d4a9" opacity=".7" class="lamp-glow"/>
+        <ellipse cx="234" cy="132" rx="40" ry="32" fill="#e0d7a1" opacity=".16" filter="url(#softGlow)" class="lamp-glow"/>
+        <path d="M1194 239V130h-5v109M1187 132h17l-4-10h-10Z" fill="#202c2a" stroke="#536057" stroke-width="2"/>
+        <path d="M1174 123q0-19 18-19t18 19Z" fill="#35413a" stroke="#647066" stroke-width="2"/>
+        <path d="M1179 120q13-10 26 0l-2 11h-22Z" fill="#d9d4a9" opacity=".7" class="lamp-glow second"/>
+        <ellipse cx="1193" cy="134" rx="40" ry="32" fill="#e0d7a1" opacity=".16" filter="url(#softGlow)" class="lamp-glow second"/>
+      </g>
+
+      <!-- foreground reeds and branches -->
+      <g stroke="#405447" stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M32 560q20-100 0-177m0 103q-25-28-24-55m29 35q27-30 30-59M1390 560q-14-96 10-170m-9 100q-27-27-29-52m31 24q27-28 33-55"/>
+        <path d="M90 560q4-67-18-112m21 76q20-24 23-45M1320 560q-4-67 18-112m-21 76q-20-24-23-45"/>
+      </g>
+      <g fill="#52654e">
+        <ellipse cx="8" cy="428" rx="8" ry="20" transform="rotate(-28 8 428)"/>
+        <ellipse cx="62" cy="427" rx="8" ry="19" transform="rotate(32 62 427)"/>
+        <ellipse cx="1381" cy="423" rx="8" ry="20" transform="rotate(-28 1381 423)"/>
+        <ellipse cx="1431" cy="420" rx="8" ry="19" transform="rotate(32 1431 420)"/>
+      </g>
+    </svg>
+    <div class="river-shimmer" aria-hidden="true"></div>
+    <div class="fog" aria-hidden="true"></div>
+    <p class="small-note">Even quiet places have a way back.</p>
+  </main>
+</body>
+</html>
